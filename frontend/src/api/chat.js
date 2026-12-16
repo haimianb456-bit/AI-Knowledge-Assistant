@@ -24,18 +24,32 @@ export function getMessages(conversationId) {
   return http.get(`/conversations/${conversationId}/messages`)
 }
 
-export function sendMessage(conversationId, content, useKnowledgeBase = false) {
-  return http.post(`/conversations/${conversationId}/messages`, { content, use_knowledge_base: useKnowledgeBase })
+export function sendMessage(
+  conversationId,
+  content,
+  useKnowledgeBase = false,
+  category = null,
+) {
+  return http.post(`/conversations/${conversationId}/messages`, {
+    content,
+    use_knowledge_base: useKnowledgeBase,
+    category: category || null,
+  })
 }
 
 export function getKnowledgeDocuments() {
   return http.get('/knowledge/documents')
 }
 
-export function uploadKnowledgeDocument(file) {
+export function uploadKnowledgeDocument(file, category) {
   const form = new FormData()
+
   form.append('file', file)
-  return http.post('/knowledge/documents', form, { timeout: 180000 })
+  form.append('category', category)
+
+  return http.post('/knowledge/documents', form, {
+    timeout: 180000,
+  })
 }
 
 export function deleteKnowledgeDocument(id) {
@@ -51,12 +65,26 @@ export function getErrorMessage(error) {
 }
 
 /** 使用 Fetch + ReadableStream 消费 FastAPI 返回的 SSE 事件。 */
-export async function streamMessage(conversationId, content, { signal, onDelta, useKnowledgeBase = false, onSources } = {}) {
+export async function streamMessage(
+  conversationId,
+  content,
+  {
+    signal,
+    onDelta,
+    useKnowledgeBase = false,
+    onSources,
+    category = null,
+  } = {},
+) {
   const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api'
   const response = await fetch(`${baseURL}/conversations/${conversationId}/messages/stream`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ content, use_knowledge_base: useKnowledgeBase }),
+    body: JSON.stringify({
+  content,
+  use_knowledge_base: useKnowledgeBase,
+  category: category || null,
+}),
     signal,
   })
 

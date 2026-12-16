@@ -42,3 +42,16 @@ chroma_db/
 .DS_Store
 Thumbs.db
 
+# Local database and vector database
+backend/data/
+backend/data_backup/
+
+# Local test outputs
+backend/answer_test*.json
+backend/response.json
+backend/stream_response.txt
+backend/stream_test*.txt
+
+# Local source backups
+backend/app/*.bak
+

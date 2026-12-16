@@ -211,3 +211,527 @@ button:disabled, textarea:disabled { cursor: not-allowed; opacity: .55; }
 .knowledge-empty { padding: 25px 10px; color: #a0abb5; text-align: center; font-size: 11px; line-height: 1.8; }
 .knowledge-note { margin-top: auto; padding-top: 18px; color: #9aa6b1; font-size: 9px; line-height: 1.9; }
 @media (max-width: 760px) { .topbar-actions { gap: 6px; } .knowledge-open-button { padding: 7px 8px; font-size: 9px; } .rag-toggle { white-space: normal; } }
+
+
+/* =================================
+   DevKnowledge AI - 知识库面板优化
+================================= */
+
+/* 知识库面板 */
+.knowledge-panel {
+  width: min(520px, 100%);
+  padding: 28px;
+  background: #fbfcfe;
+  box-shadow: -16px 0 40px rgba(35, 55, 75, 0.12);
+}
+
+/* 标题区域 */
+.knowledge-header {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e9eef4;
+}
+
+.knowledge-header h2 {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+  color: #263d54;
+}
+
+.knowledge-header p {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #8b99a8;
+}
+
+/* 关闭按钮 */
+.panel-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  transition: all .2s ease;
+}
+
+.panel-close:hover {
+  color: #345d80;
+  background: #eaf1f7;
+}
+
+/* 上传区域 */
+.knowledge-upload {
+  gap: 10px;
+  margin: 22px 0;
+  padding: 30px 18px;
+  border: 1px dashed #a9bfd4;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #f5f9fd, #edf4fa);
+  transition: all .2s ease;
+}
+
+.knowledge-upload:hover {
+  border-color: #638db2;
+  background: #edf5fc;
+  transform: translateY(-2px);
+}
+
+.knowledge-upload strong {
+  font-size: 14px;
+  color: #365d7e;
+}
+
+.knowledge-upload span {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* 文档统计 */
+.knowledge-summary {
+  margin: 22px 0 12px;
+  color: #53677b;
+  font-size: 12px;
+}
+
+/* 文档列表 */
+.knowledge-doc-list {
+  gap: 11px;
+}
+
+/* 单个文档卡片 */
+.knowledge-doc {
+  gap: 13px;
+  min-height: 76px;
+  padding: 14px;
+  border: 1px solid #e7edf3;
+  border-radius: 12px;
+  background: #fff;
+  transition: all .2s ease;
+}
+
+.knowledge-doc:hover {
+  border-color: #c8d8e7;
+  box-shadow: 0 5px 18px rgba(45, 73, 99, .06);
+  transform: translateY(-1px);
+}
+
+/* 文档图标 */
+.doc-icon {
+  width: 42px;
+  height: 44px;
+  border-radius: 10px;
+  background: #edf4fa;
+  color: #527d9f;
+  font-size: 11px;
+}
+
+/* 文档名称和辅助信息 */
+.doc-info {
+  gap: 7px;
+}
+
+.doc-info b {
+  color: #344c63;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.doc-info small {
+  color: #8d9aa8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* 删除按钮 */
+.doc-delete {
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  transition: all .2s ease;
+}
+
+.doc-delete:hover {
+  color: #bd5555;
+  background: #fff0ef;
+}
+
+/* 空知识库提示 */
+.knowledge-empty {
+  padding: 35px 15px;
+  border: 1px dashed #dce5ed;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* 小屏幕适配 */
+@media (max-width: 560px) {
+  .knowledge-panel {
+    padding: 20px 16px;
+  }
+
+  .knowledge-upload {
+    padding: 24px 12px;
+  }
+}
+
+
+/* ===== 知识库分类选择区域 ===== */
+
+.knowledge-category-select {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 22px 0 16px;
+}
+
+.knowledge-category-select label {
+  color: #53677b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.knowledge-category-select select {
+  width: 100%;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #dce5ed;
+  border-radius: 9px;
+  outline: none;
+  color: #3e566d;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.knowledge-category-select select:hover {
+  border-color: #a9bfd1;
+}
+
+.knowledge-category-select select:focus {
+  border-color: #7398b8;
+  box-shadow: 0 0 0 3px rgba(83, 126, 164, .12);
+}
+
+.knowledge-category-select select:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+/* ===== 上传状态 ===== */
+
+.knowledge-upload.is-uploading {
+  cursor: wait;
+  opacity: .65;
+  pointer-events: none;
+}
+
+/* ===== 文档列表的细节优化 ===== */
+
+.knowledge-doc {
+  position: relative;
+}
+
+.doc-info small {
+  display: block;
+  line-height: 1.7;
+}
+
+.doc-delete {
+  flex-shrink: 0;
+}
+
+.knowledge-note {
+  margin-top: 25px;
+  padding: 14px;
+  border: 1px solid #e9eef3;
+  border-radius: 10px;
+  background: #f5f8fb;
+  color: #8493a2;
+  font-size: 10px;
+  line-height: 2;
+}
+.doc-icon {
+  min-width: 42px;
+  width: 42px;
+  padding: 0 3px;
+  font-size: 9px;
+  letter-spacing: -.3px;
+}
+
+
+/* DevKnowledge AI - 问答检索范围选择器 */
+
+.rag-scope-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #738496;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.rag-scope-control select {
+  height: 30px;
+  min-width: 128px;
+  padding: 0 9px;
+  border: 1px solid #dce5ed;
+  border-radius: 7px;
+  outline: none;
+  color: #405b73;
+  background: #fff;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.rag-scope-control select:focus {
+  border-color: #7398b8;
+  box-shadow: 0 0 0 3px rgba(83, 126, 164, .1);
+}
+
+.rag-scope-control select:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+@media (max-width: 760px) {
+  .composer-bottom {
+    flex-wrap: wrap;
+  }
+
+  .rag-scope-control {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================
+   DevKnowledge AI V1.0
+   聊天布局优化：固定顶部、左右消息对齐
+   ===================================================== */
+
+/* 1. 固定整个应用的可视区域 */
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.app-shell {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 2. 左侧会话栏固定，历史记录独立滚动 */
+.sidebar {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.conversation-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 3. 主内容区域固定高度 */
+.main-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 4. 顶部栏保持固定 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex: 0 0 72px;
+  width: 100%;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e8edf2;
+}
+
+/* 5. 只有聊天内容区域滚动 */
+.message-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+/* 聊天内容宽度 */
+.message-list {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+/* 6. 所有消息的基础布局 */
+.message-row {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 0 0 27px;
+}
+
+/* AI 消息保持左侧 */
+.message-row.assistant {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.message-row.assistant .message-content-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 7. 用户消息移到右侧 */
+.message-row.user {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+/* 用户消息内容区域 */
+.message-row.user .message-content-wrap {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  width: min(78%, 720px);
+  max-width: calc(100% - 42px);
+  min-width: 0;
+}
+
+/* 用户昵称和时间靠右 */
+.message-row.user .message-meta {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+}
+
+/* 用户消息气泡 */
+.message-row.user .message-content.user-content {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 11px 15px;
+  border: 1px solid #dce7f1;
+  border-radius: 14px 4px 14px 14px;
+  color: #30465a;
+  background: #eaf2fa;
+  font-size: 12px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* 用户头像保持右侧 */
+.message-row.user .avatar {
+  flex: 0 0 29px;
+}
+
+/* AI 的消息内容保持左对齐 */
+.message-row.assistant .message-content-wrap {
+  text-align: left;
+}
+
+.message-row.assistant .message-meta {
+  justify-content: flex-start;
+}
+
+/* AI 回答中的表格、代码块和来源不要溢出 */
+.message-row.assistant .markdown-body,
+.message-row.assistant .source-list {
+  width: 100%;
+  min-width: 0;
+}
+
+.markdown-body pre,
+.markdown-body table,
+.code-block {
+  max-width: 100%;
+}
+
+/* 8. 输入区域固定在聊天区域底部 */
+.composer-area {
+  flex: 0 0 auto;
+  width: min(850px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: 14px;
+  background: #f6f8fb;
+}
+
+/* 9. 顶部按钮保持可点击 */
+.topbar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 10. 小屏幕适配 */
+@media (max-width: 760px) {
+  .topbar {
+    height: 64px;
+    flex-basis: 64px;
+    padding: 0 14px;
+  }
+
+  .message-area {
+    padding: 20px 14px 15px;
+  }
+
+  .message-row.user .message-content-wrap {
+    width: 84%;
+  }
+}
+
+@media (max-width: 560px) {
+  .message-row {
+    gap: 8px;
+  }
+
+  .message-row.user .message-content-wrap {
+    width: 88%;
+  }
+
+  .composer-area {
+    width: calc(100% - 20px);
+  }
+
+  .topbar {
+    padding: 0 10px;
+  }
+
+  .topbar-actions {
+    gap: 5px;
+  }
+}
+
